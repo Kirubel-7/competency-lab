@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-background: #111315;
+  --color-sidebar: #0c0e10;
+  --color-panel: #16191d;
+  --color-elevated: #1c2025;
+  --color-outline: #2a2f37;
+  --color-accent: #38bdf8;
+  --color-foreground: #e6e9ee;
+  --color-muted: #9ba3ae;
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-error: #f87171;
+  --color-accent-ink: #002b3d;
+  --color-accent-surface: #0b3a4e;
+  --color-accent-surface-ink: #c4e7ff;
+  --color-raised: #23282e;
+  --color-control-outline: #6e7681;
+  --color-success-surface: #0e2e24;
+  --color-success-surface-ink: #a7f3d0;
+  --color-warning-surface: #33250b;
+  --color-warning-surface-ink: #fde68a;
+  --color-error-surface: #3b1518;
+  --color-error-surface-ink: #fecaca;
+  --color-gray-500: #9ba3ae;
+  --color-blue-500: #38bdf8;
+  --font-sans: var(--font-commissioner), system-ui, "Segoe UI", sans-serif;
+  --font-heading: var(--font-albert), system-ui, "Segoe UI", sans-serif;
+  --font-mono: var(--font-spline), "Cascadia Mono", Consolas, monospace;
+  --text-headline-lg: 24px;
+  --text-headline-lg--line-height: 32px;
+  --text-headline-lg--letter-spacing: -0.3px;
+  --text-headline-lg--font-weight: 600;
+  --text-title-md: 15px;
+  --text-title-md--line-height: 20px;
+  --text-title-md--letter-spacing: -0.1px;
+  --text-title-md--font-weight: 600;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 18px;
+  --text-label-lg: 13px;
+  --text-label-lg--line-height: 18px;
+  --text-label-lg--font-weight: 500;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.1px;
+  --text-label-md--font-weight: 500;
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 20px;
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 18px;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    accent-color: var(--color-accent);
+  }
+
+  *, ::before, ::after {
+    border-color: var(--color-outline);
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground selection:bg-accent-surface selection:text-accent-surface-ink;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-heading;
+  }
+
+  code, pre, kbd, samp {
+    @apply font-mono;
+  }
+
+  a.underline {
+    @apply underline-offset-4 decoration-muted hover:decoration-accent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .ui-button {
+    @apply inline-flex min-h-9 items-center justify-center rounded-md border border-outline bg-panel px-3 py-1.5 text-sm font-medium text-foreground hover:bg-elevated disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .ui-button-primary {
+    @apply border-accent bg-accent text-sidebar hover:bg-sky-300;
+  }
+
+  .ui-panel {
+    @apply rounded-md border border-outline bg-panel p-4;
+  }
+
+  .ui-field,
+  select,
+  textarea,
+  input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"], [type="hidden"], [type="submit"], [type="button"]) {
+    @apply rounded-md border border-outline bg-panel px-3 py-2 text-foreground;
+  }
+
+  input::file-selector-button {
+    @apply me-3 rounded-md border border-outline bg-panel px-3 py-1.5 text-foreground hover:bg-elevated;
+  }
+
+}
+
+.workspace-content > main:not(.settings-workspace) {
+  margin-inline: 0;
+  padding-inline: clamp(1rem, 3vw, 2rem);
+}

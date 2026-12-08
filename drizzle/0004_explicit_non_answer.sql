@@ -1,0 +1,1 @@
+ALTER TABLE `answers` ADD `non_answer` integer DEFAULT false NOT NULL;

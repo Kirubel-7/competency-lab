@@ -1,0 +1,1 @@
+ALTER TABLE `assessments` ADD `question_sequence` text DEFAULT '[]' NOT NULL;

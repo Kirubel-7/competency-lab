@@ -1,0 +1,819 @@
+{
+  "schemaVersion": "1.0",
+  "packageId": "javascript",
+  "version": "0.1.0",
+  "subject": "JavaScript Foundations (Test)",
+  "competencies": [
+    {
+      "id": "g01",
+      "layer": "general_programming",
+      "category": "Programming foundations",
+      "concept": "Control flow",
+      "name": "Control Flow",
+      "description": "Trace and construct routine branches and loops with correct boundaries, termination, and outputs."
+    },
+    {
+      "id": "g02",
+      "layer": "general_programming",
+      "category": "Programming foundations",
+      "concept": "Functions",
+      "name": "Function Contracts",
+      "description": "Implement and reason about routine functions that use explicit inputs, returns, and well-defined edge-case behavior."
+    },
+    {
+      "id": "j01",
+      "layer": "language_specific",
+      "category": "JavaScript fundamentals",
+      "concept": "Arrays",
+      "name": "JavaScript Arrays",
+      "description": "Trace, implement, and debug routine JavaScript array operations with correct indexing, selection, and mutation behavior."
+    }
+  ],
+  "dependencies": [
+    {
+      "competencyId": "g02",
+      "requires": [
+        "g01"
+      ]
+    },
+    {
+      "competencyId": "j01",
+      "requires": [
+        "g02"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "g01-01",
+      "competencyId": "g01",
+      "type": "multiple_choice",
+      "difficulty": 2,
+      "competencyLevel": 3,
+      "prompt": "A list contains readings that may be negative. An algorithm should count the strictly positive readings and ignore the rest. Which update belongs inside the loop?",
+      "rubricId": "g01-01-rubric",
+      "options": [
+        "Increase the count when the current reading is greater than zero.",
+        "Increase the count whenever the running total is positive.",
+        "Reset the count whenever the current reading is negative.",
+        "Increase the count when the reading is zero or greater."
+      ],
+      "correctAnswer": "Increase the count when the current reading is greater than zero."
+    },
+    {
+      "id": "g01-02",
+      "competencyId": "g01",
+      "type": "output_prediction",
+      "difficulty": 2,
+      "competencyLevel": 3,
+      "prompt": "Trace this pseudocode. What final value is displayed? The loop includes both endpoints.",
+      "rubricId": "g01-02-rubric",
+      "code": "total ← 0\nFOR n FROM 1 TO 5\n  IF n is even\n    total ← total + n\nDISPLAY total",
+      "correctAnswer": "6"
+    },
+    {
+      "id": "g01-03",
+      "competencyId": "g01",
+      "type": "explanation",
+      "difficulty": 2,
+      "competencyLevel": 3,
+      "prompt": "A loop searches a finite list for the first temperature above a limit. Describe the result for an empty list, a list without a match, and a list with multiple matches.",
+      "rubricId": "g01-03-rubric"
+    },
+    {
+      "id": "g01-04",
+      "competencyId": "g01",
+      "type": "debugging",
+      "difficulty": 2,
+      "competencyLevel": 3,
+      "prompt": "This pseudocode should count every non-empty name. Identify why it skips entries and describe the correction.",
+      "rubricId": "g01-04-rubric",
+      "code": "count ← 0\nFOR EACH name IN names\n  IF name is empty\n    STOP LOOP\n  count ← count + 1"
+    },
+    {
+      "id": "g01-05",
+      "competencyId": "g01",
+      "type": "code_writing",
+      "difficulty": 2,
+      "competencyLevel": 3,
+      "prompt": "Write pseudocode that receives non-negative stock counts, returns the index of the first zero count, and returns −1 when all counts are positive. Indexing starts at zero.",
+      "rubricId": "g01-05-rubric"
+    },
+    {
+      "id": "g01-06",
+      "competencyId": "g01",
+      "type": "multiple_choice",
+      "difficulty": 2,
+      "competencyLevel": 3,
+      "prompt": "A loop must process at most five records and stop earlier if the input ends. Which continuation rule satisfies both limits?",
+      "rubricId": "g01-06-rubric",
+      "options": [
+        "Continue while fewer than five records have been processed OR another record exists.",
+        "Continue while another record exists, then report only five processed records.",
+        "Continue while fewer than five records have been processed AND another record exists.",
+        "Continue until both limits are exceeded."
+      ],
+      "correctAnswer": "Continue while fewer than five records have been processed AND another record exists."
+    },
+    {
+      "id": "g01-07",
+      "competencyId": "g01",
+      "type": "output_prediction",
+      "difficulty": 2,
+      "competencyLevel": 3,
+      "prompt": "What final value is displayed by this pseudocode?",
+      "rubricId": "g01-07-rubric",
+      "code": "n ← 8\nWHILE n > 2\n  n ← n − 3\nDISPLAY n",
+      "correctAnswer": "2"
+    },
+    {
+      "id": "g01-08",
+      "competencyId": "g01",
+      "type": "code_writing",
+      "difficulty": 2,
+      "competencyLevel": 3,
+      "prompt": "Write pseudocode that counts scores between 60 and 80 inclusive. It must traverse the list once and return zero for an empty list.",
+      "rubricId": "g01-08-rubric"
+    },
+    {
+      "id": "g01-09",
+      "competencyId": "g01",
+      "type": "explanation",
+      "difficulty": 2,
+      "competencyLevel": 3,
+      "prompt": "A batch has a valid item when its quantity is greater than zero and its label is non-empty. Explain how to attempt processing valid items while preserving traversal past invalid items.",
+      "rubricId": "g01-09-rubric"
+    },
+    {
+      "id": "g02-01",
+      "competencyId": "g02",
+      "type": "explanation",
+      "difficulty": 2,
+      "competencyLevel": 3,
+      "prompt": "A function accepts a unit price and a quantity and should give its caller the total cost. Explain why displaying the result inside the function does not satisfy this contract, and describe the required change.",
+      "rubricId": "g02-01-rubric"
+    },
+    {
+      "id": "g02-02",
+      "competencyId": "g02",
+      "type": "code_writing",
+      "difficulty": 2,
+      "competencyLevel": 3,
+      "prompt": "Write a function in pseudocode that accepts a positive integer and returns its doubled value. Return zero for input zero and return −1 for negative input. Avoid printing from the function.",
+      "rubricId": "g02-02-rubric"
+    },
+    {
+      "id": "g02-03",
+      "competencyId": "g02",
+      "type": "multiple_choice",
+      "difficulty": 2,
+      "competencyLevel": 3,
+      "prompt": "A function called during a calculation must return a value along every path. Which body satisfies that requirement for a signed number?",
+      "rubricId": "g02-03-rubric",
+      "options": [
+        "If the input is below 0, display its opposite; otherwise return the input.",
+        "If the input is below 0, return its opposite; otherwise return the input.",
+        "If the input is below 0, return its opposite; otherwise make no change.",
+        "Display the input, then continue to the next operation."
+      ],
+      "correctAnswer": "If the input is below 0, return its opposite; otherwise return the input."
+    },
+    {
+      "id": "g02-04",
+      "competencyId": "g02",
+      "type": "output_prediction",
+      "difficulty": 2,
+      "competencyLevel": 3,
+      "prompt": "What value does the final expression produce in this pseudocode?",
+      "rubricId": "g02-04-rubric",
+      "code": "FUNCTION addFee(amount)\n  RETURN amount + 4\nFUNCTION double(amount)\n  RETURN amount × 2\nDISPLAY double(addFee(6))",
+      "correctAnswer": "20"
+    },
+    {
+      "id": "g02-05",
+      "competencyId": "g02",
+      "type": "debugging",
+      "difficulty": 2,
+      "competencyLevel": 3,
+      "prompt": "The function below must return zero when the unit count is zero. It currently returns the same value for every count. Explain the cause and fix.",
+      "rubricId": "g02-05-rubric",
+      "code": "FUNCTION charge(units)\n  RETURN 5\n  IF units = 0\n    RETURN 0"
+    },
+    {
+      "id": "g02-06",
+      "competencyId": "g02",
+      "type": "code_writing",
+      "difficulty": 2,
+      "competencyLevel": 3,
+      "prompt": "Write a function that takes a list of numbers and returns its largest member. Define the result for an empty list as a distinct no-value marker. Inputs may include negative numbers.",
+      "rubricId": "g02-06-rubric"
+    },
+    {
+      "id": "g02-07",
+      "competencyId": "g02",
+      "type": "multiple_choice",
+      "difficulty": 2,
+      "competencyLevel": 3,
+      "prompt": "A function that checks whether a value lies within an interval should work for intervals supplied by the caller. Which signature and computation satisfy that contract?",
+      "rubricId": "g02-07-rubric",
+      "options": [
+        "Accept a value and compare it with fixed bounds stored inside the function.",
+        "Accept only the bounds and print them.",
+        "Accept the value and both bounds, then return the result of comparing the value with those bounds.",
+        "Accept the value and lower bound, then ignore the upper bound."
+      ],
+      "correctAnswer": "Accept the value and both bounds, then return the result of comparing the value with those bounds."
+    },
+    {
+      "id": "g02-08",
+      "competencyId": "g02",
+      "type": "explanation",
+      "difficulty": 2,
+      "competencyLevel": 3,
+      "prompt": "Two unconnected callers need the same calculation. Explain how passing the required values as parameters and returning a result keeps one caller's use independent of the other.",
+      "rubricId": "g02-08-rubric"
+    },
+    {
+      "id": "g02-09",
+      "competencyId": "g02",
+      "type": "debugging",
+      "difficulty": 2,
+      "competencyLevel": 3,
+      "prompt": "The pseudocode below should return the discount amount using the caller's rate, expressed as a fraction. Explain why rates supplied by callers have no effect and repair it.",
+      "rubricId": "g02-09-rubric",
+      "code": "FUNCTION discount(price, rate)\n  computed ← price × 0.10\n  RETURN computed"
+    },
+    {
+      "id": "j01-01",
+      "competencyId": "j01",
+      "type": "debugging",
+      "difficulty": 2,
+      "competencyLevel": 3,
+      "prompt": "The function must return the first two elements of an array without changing the input. Explain the bug and show a correction.",
+      "rubricId": "j01-01-rubric",
+      "code": "function firstTwo(items) {\n  return items.splice(0, 2);\n}"
+    },
+    {
+      "id": "j01-02",
+      "competencyId": "j01",
+      "type": "output_prediction",
+      "difficulty": 2,
+      "competencyLevel": 3,
+      "prompt": "What values are printed?",
+      "rubricId": "j01-02-rubric",
+      "code": "const items = [2, 4, 6, 8];\nconst selection = items.filter(n => n > 4);\nconsole.log(selection.length, selection[0], items.length);",
+      "correctAnswer": "2, 6, 4"
+    },
+    {
+      "id": "j01-03",
+      "competencyId": "j01",
+      "type": "code_writing",
+      "difficulty": 2,
+      "competencyLevel": 3,
+      "prompt": "Write a JavaScript function that receives an array of numeric readings and returns a new array containing the original readings, each increased by one, in the same order.",
+      "rubricId": "j01-03-rubric"
+    },
+    {
+      "id": "j01-04",
+      "competencyId": "j01",
+      "type": "multiple_choice",
+      "difficulty": 2,
+      "competencyLevel": 3,
+      "prompt": "A JavaScript array contains several values. Which expression returns a new array of its first three values while leaving the original unchanged?",
+      "rubricId": "j01-04-rubric",
+      "options": [
+        "items.splice(0, 3)",
+        "items.slice(1, 3)",
+        "items.slice(0, 3)",
+        "items.pop()"
+      ],
+      "correctAnswer": "items.slice(0, 3)"
+    },
+    {
+      "id": "j01-05",
+      "competencyId": "j01",
+      "type": "output_prediction",
+      "difficulty": 2,
+      "competencyLevel": 3,
+      "prompt": "What values are printed?",
+      "rubricId": "j01-05-rubric",
+      "code": "const original = ['a', 'b'];\nconst alias = original;\nalias.push('c');\nconsole.log(original.length, original[2]);",
+      "correctAnswer": "3, c"
+    },
+    {
+      "id": "j01-06",
+      "competencyId": "j01",
+      "type": "code_writing",
+      "difficulty": 2,
+      "competencyLevel": 3,
+      "prompt": "Write a JavaScript function that returns every string from an array whose length is exactly three, in input order. The input array must stay unchanged.",
+      "rubricId": "j01-06-rubric"
+    },
+    {
+      "id": "j01-07",
+      "competencyId": "j01",
+      "type": "debugging",
+      "difficulty": 2,
+      "competencyLevel": 3,
+      "prompt": "This function should count even values. The loop visits a position beyond the array’s last valid index. Explain why and correct the loop condition.",
+      "rubricId": "j01-07-rubric",
+      "code": "function countEven(values) {\n  let total = 0;\n  for (let i = 0; i <= values.length; i++) {\n    if (values[i] % 2 === 0) total++;\n  }\n  return total;\n}"
+    },
+    {
+      "id": "j01-08",
+      "competencyId": "j01",
+      "type": "multiple_choice",
+      "difficulty": 2,
+      "competencyLevel": 3,
+      "prompt": "The following expression evaluates `items.map(x => x + 1)` without assigning the result. What is true immediately afterward for a numeric array `items`?",
+      "rubricId": "j01-08-rubric",
+      "options": [
+        "items is unchanged; map returns a new array.",
+        "Every original element is replaced in items.",
+        "items now refers to the returned array automatically.",
+        "The last item is removed."
+      ],
+      "correctAnswer": "items is unchanged; map returns a new array."
+    },
+    {
+      "id": "j01-09",
+      "competencyId": "j01",
+      "type": "explanation",
+      "difficulty": 2,
+      "competencyLevel": 3,
+      "prompt": "A function receives an array of tags and gives the caller a reversed copy. Explain why calling `tags.reverse()` directly violates the copy requirement and give a correct approach.",
+      "rubricId": "j01-09-rubric"
+    }
+  ],
+  "rubrics": [
+    {
+      "id": "g01-01-rubric",
+      "maxScore": 1,
+      "criteria": [
+        {
+          "score": 0,
+          "description": "Selects a different option or gives no answer."
+        },
+        {
+          "score": 1,
+          "description": "The counter increases once per reading strictly greater than zero."
+        }
+      ]
+    },
+    {
+      "id": "g01-02-rubric",
+      "maxScore": 2,
+      "criteria": [
+        {
+          "score": 0,
+          "description": "Gives an incorrect or missing response that does not meet the partial-credit criterion."
+        },
+        {
+          "score": 1,
+          "description": "Identifies the selected values correctly but gives the wrong final total."
+        },
+        {
+          "score": 2,
+          "description": "The selected values are 2 and 4, so the final total is 6."
+        }
+      ]
+    },
+    {
+      "id": "g01-03-rubric",
+      "maxScore": 2,
+      "criteria": [
+        {
+          "score": 0,
+          "description": "Gives an incorrect or missing response that does not meet the partial-credit criterion."
+        },
+        {
+          "score": 1,
+          "description": "Handles the first qualifying entry or both not-found cases correctly, but omits the other behavior."
+        },
+        {
+          "score": 2,
+          "description": "An empty list or no match produces a distinct not-found result. When multiple entries qualify, return the first qualifying entry in traversal order and stop."
+        }
+      ]
+    },
+    {
+      "id": "g01-04-rubric",
+      "maxScore": 2,
+      "criteria": [
+        {
+          "score": 0,
+          "description": "Gives an incorrect or missing response that does not meet the partial-credit criterion."
+        },
+        {
+          "score": 1,
+          "description": "Identifies that an empty entry halts traversal, but gives no correct fix."
+        },
+        {
+          "score": 2,
+          "description": "Stopping at the first empty name omits all later names. Skip only the current empty entry or increment only for non-empty entries while continuing the loop."
+        }
+      ]
+    },
+    {
+      "id": "g01-05-rubric",
+      "maxScore": 2,
+      "criteria": [
+        {
+          "score": 0,
+          "description": "Gives an incorrect or missing response that does not meet the partial-credit criterion."
+        },
+        {
+          "score": 1,
+          "description": "Uses an indexed scan and detects zero, but omits the early return, empty/no-match result, or correct index."
+        },
+        {
+          "score": 2,
+          "description": "Scan indexes 0 through length−1 in order. Return the current index immediately when its count is zero. Return −1 after the loop if no match exists, including an empty list."
+        }
+      ]
+    },
+    {
+      "id": "g01-06-rubric",
+      "maxScore": 1,
+      "criteria": [
+        {
+          "score": 0,
+          "description": "Selects a different option or gives no answer."
+        },
+        {
+          "score": 1,
+          "description": "The loop continues only while it remains below the count limit and has input."
+        }
+      ]
+    },
+    {
+      "id": "g01-07-rubric",
+      "maxScore": 2,
+      "criteria": [
+        {
+          "score": 0,
+          "description": "Gives an incorrect or missing response that does not meet the partial-credit criterion."
+        },
+        {
+          "score": 1,
+          "description": "Shows the correct decrements but gives a different final value or stopping point."
+        },
+        {
+          "score": 2,
+          "description": "The loop changes 8 to 5 to 2, then stops because 2 is not greater than 2."
+        }
+      ]
+    },
+    {
+      "id": "g01-08-rubric",
+      "maxScore": 2,
+      "criteria": [
+        {
+          "score": 0,
+          "description": "Gives an incorrect or missing response that does not meet the partial-credit criterion."
+        },
+        {
+          "score": 1,
+          "description": "Uses one pass and a counter but mishandles a boundary or the empty list."
+        },
+        {
+          "score": 2,
+          "description": "Initialize a counter to zero, traverse each score once, and increment only when score is at least 60 and at most 80. Return the counter after the loop."
+        }
+      ]
+    },
+    {
+      "id": "g01-09-rubric",
+      "maxScore": 2,
+      "criteria": [
+        {
+          "score": 0,
+          "description": "Gives an incorrect or missing response that does not meet the partial-credit criterion."
+        },
+        {
+          "score": 1,
+          "description": "Uses the correct conditions or preserves traversal, but does not handle both."
+        },
+        {
+          "score": 2,
+          "description": "Check both conditions with AND for each item, process only items meeting both, and continue examining the remaining items after an invalid item."
+        }
+      ]
+    },
+    {
+      "id": "g02-01-rubric",
+      "maxScore": 2,
+      "criteria": [
+        {
+          "score": 0,
+          "description": "Gives an incorrect or missing response that does not meet the partial-credit criterion."
+        },
+        {
+          "score": 1,
+          "description": "Explains the distinction between displaying and returning but omits the returned expression, or provides the correct return without the distinction."
+        },
+        {
+          "score": 2,
+          "description": "Displaying a value is a side effect and does not itself give a result to the caller. Return price × quantity so the caller can store or use it."
+        }
+      ]
+    },
+    {
+      "id": "g02-02-rubric",
+      "maxScore": 2,
+      "criteria": [
+        {
+          "score": 0,
+          "description": "Gives an incorrect or missing response that does not meet the partial-credit criterion."
+        },
+        {
+          "score": 1,
+          "description": "Implements doubling for non-negative input or the negative case, but misses the other behavior or prints rather than returns."
+        },
+        {
+          "score": 2,
+          "description": "The function returns −1 for negative input and otherwise returns twice its argument, including zero. It has no printing side effect."
+        }
+      ]
+    },
+    {
+      "id": "g02-03-rubric",
+      "maxScore": 1,
+      "criteria": [
+        {
+          "score": 0,
+          "description": "Selects a different option or gives no answer."
+        },
+        {
+          "score": 1,
+          "description": "Both branches return a value, and the negative branch returns the opposite of the input."
+        }
+      ]
+    },
+    {
+      "id": "g02-04-rubric",
+      "maxScore": 2,
+      "criteria": [
+        {
+          "score": 0,
+          "description": "Gives an incorrect or missing response that does not meet the partial-credit criterion."
+        },
+        {
+          "score": 1,
+          "description": "Evaluates the inner result as 10 but gives an incorrect outer result."
+        },
+        {
+          "score": 2,
+          "description": "The inner return is 10 and the outer function doubles it to 20."
+        }
+      ]
+    },
+    {
+      "id": "g02-05-rubric",
+      "maxScore": 2,
+      "criteria": [
+        {
+          "score": 0,
+          "description": "Gives an incorrect or missing response that does not meet the partial-credit criterion."
+        },
+        {
+          "score": 1,
+          "description": "Recognizes the unreachable condition but does not correctly place the two return paths."
+        },
+        {
+          "score": 2,
+          "description": "The first return ends execution before the condition. Check units = 0 first and return 0 then; return 5 otherwise."
+        }
+      ]
+    },
+    {
+      "id": "g02-06-rubric",
+      "maxScore": 2,
+      "criteria": [
+        {
+          "score": 0,
+          "description": "Gives an incorrect or missing response that does not meet the partial-credit criterion."
+        },
+        {
+          "score": 1,
+          "description": "Finds a maximum for non-empty non-negative inputs but loses the empty case or fails for all-negative values."
+        },
+        {
+          "score": 2,
+          "description": "For an empty list return the no-value marker. For other lists initialize the largest value from the first element, compare remaining elements, and return the maximum; do not initialize the maximum to zero."
+        }
+      ]
+    },
+    {
+      "id": "g02-07-rubric",
+      "maxScore": 1,
+      "criteria": [
+        {
+          "score": 0,
+          "description": "Selects a different option or gives no answer."
+        },
+        {
+          "score": 1,
+          "description": "The inputs include the examined value and both caller-supplied bounds, and the comparison result is returned."
+        }
+      ]
+    },
+    {
+      "id": "g02-08-rubric",
+      "maxScore": 2,
+      "criteria": [
+        {
+          "score": 0,
+          "description": "Gives an incorrect or missing response that does not meet the partial-credit criterion."
+        },
+        {
+          "score": 1,
+          "description": "Explains explicit inputs or lack of shared side effects, but does not connect both to independent calls."
+        },
+        {
+          "score": 2,
+          "description": "The calculation receives inputs explicitly for each call and returns a result to that caller. It does not depend on or change shared mutable state, so one call does not alter the inputs or output of another."
+        }
+      ]
+    },
+    {
+      "id": "g02-09-rubric",
+      "maxScore": 2,
+      "criteria": [
+        {
+          "score": 0,
+          "description": "Gives an incorrect or missing response that does not meet the partial-credit criterion."
+        },
+        {
+          "score": 1,
+          "description": "Identifies that the rate is ignored but provides no correct computation that uses it."
+        },
+        {
+          "score": 2,
+          "description": "The calculation ignores the rate parameter by using the constant 0.10. Return price × rate or assign that expression to computed before returning it."
+        }
+      ]
+    },
+    {
+      "id": "j01-01-rubric",
+      "maxScore": 2,
+      "criteria": [
+        {
+          "score": 0,
+          "description": "Gives an incorrect or missing response that does not meet the partial-credit criterion."
+        },
+        {
+          "score": 1,
+          "description": "Explains the mutation but omits a correct non-mutating replacement or uses an incorrect end boundary."
+        },
+        {
+          "score": 2,
+          "description": "splice removes the elements from items. Return items.slice(0, 2), which returns the first two elements (or fewer) without mutating the original array."
+        }
+      ]
+    },
+    {
+      "id": "j01-02-rubric",
+      "maxScore": 2,
+      "criteria": [
+        {
+          "score": 0,
+          "description": "Gives an incorrect or missing response that does not meet the partial-credit criterion."
+        },
+        {
+          "score": 1,
+          "description": "Gets the filtered array or at least two logged values correct."
+        },
+        {
+          "score": 2,
+          "description": "filter retains 6 and 8 in a new array; the first retained value is 6 and items still has length 4."
+        }
+      ]
+    },
+    {
+      "id": "j01-03-rubric",
+      "maxScore": 2,
+      "criteria": [
+        {
+          "score": 0,
+          "description": "Gives an incorrect or missing response that does not meet the partial-credit criterion."
+        },
+        {
+          "score": 1,
+          "description": "Adds one to the values but mutates the input array, fails to return the result, or does not preserve order."
+        },
+        {
+          "score": 2,
+          "description": "For example, return readings.map(value => value + 1). The function returns a new array, preserves order and leaves the input unchanged."
+        }
+      ]
+    },
+    {
+      "id": "j01-04-rubric",
+      "maxScore": 1,
+      "criteria": [
+        {
+          "score": 0,
+          "description": "Selects a different option or gives no answer."
+        },
+        {
+          "score": 1,
+          "description": "slice(0, 3) takes elements at indexes 0, 1 and 2 without mutating items."
+        }
+      ]
+    },
+    {
+      "id": "j01-05-rubric",
+      "maxScore": 2,
+      "criteria": [
+        {
+          "score": 0,
+          "description": "Gives an incorrect or missing response that does not meet the partial-credit criterion."
+        },
+        {
+          "score": 1,
+          "description": "Identifies either the shared reference or one logged value correctly but misses the other value."
+        },
+        {
+          "score": 2,
+          "description": "alias and original refer to the same array. push appends c to it; its length is 3 and index 2 contains c."
+        }
+      ]
+    },
+    {
+      "id": "j01-06-rubric",
+      "maxScore": 2,
+      "criteria": [
+        {
+          "score": 0,
+          "description": "Gives an incorrect or missing response that does not meet the partial-credit criterion."
+        },
+        {
+          "score": 1,
+          "description": "Uses the correct length condition but mutates the input, fails to return the selection, or loses input order."
+        },
+        {
+          "score": 2,
+          "description": "Return words.filter(word => word.length === 3) or accumulate matching entries in a new array while traversing once. The input remains unchanged."
+        }
+      ]
+    },
+    {
+      "id": "j01-07-rubric",
+      "maxScore": 2,
+      "criteria": [
+        {
+          "score": 0,
+          "description": "Gives an incorrect or missing response that does not meet the partial-credit criterion."
+        },
+        {
+          "score": 1,
+          "description": "Identifies the out-of-range final iteration but gives no correct replacement condition."
+        },
+        {
+          "score": 2,
+          "description": "Array indexes run from 0 to length − 1. The <= condition visits index length; change it to i < values.length."
+        }
+      ]
+    },
+    {
+      "id": "j01-08-rubric",
+      "maxScore": 1,
+      "criteria": [
+        {
+          "score": 0,
+          "description": "Selects a different option or gives no answer."
+        },
+        {
+          "score": 1,
+          "description": "map returns the transformed array and does not modify items for this callback."
+        }
+      ]
+    },
+    {
+      "id": "j01-09-rubric",
+      "maxScore": 2,
+      "criteria": [
+        {
+          "score": 0,
+          "description": "Gives an incorrect or missing response that does not meet the partial-credit criterion."
+        },
+        {
+          "score": 1,
+          "description": "Identifies the mutation but omits a correct non-mutating return or does not actually reverse the copy."
+        },
+        {
+          "score": 2,
+          "description": "reverse mutates the array it is called on. Make a shallow copy first, for example tags.slice().reverse() or [...tags].reverse(), and return the reversed copy. toReversed() also satisfies the contract."
+        }
+      ]
+    }
+  ],
+  "assessmentRules": {
+    "startingDifficulty": 2,
+    "minQuestionsPerCompetency": 2,
+    "maxQuestionsPerCompetency": 3,
+    "strongAnswerThreshold": 0.8,
+    "weakAnswerThreshold": 0.4
+  }
+}

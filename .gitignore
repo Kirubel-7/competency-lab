@@ -1,0 +1,51 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js build output and generated TypeScript files
+.next/
+out/
+build/
+dist/
+next-env.d.ts
+*.tsbuildinfo
+
+# Environment secrets and local credentials
+.env*
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+chatgpt-auth.json*
+chatgpt-host.json*
+ai-settings.json*
+
+# Runtime state, SQLite databases and backups
+/data/
+*.db
+*.db-*
+*.db.*
+*.sqlite
+*.sqlite-*
+*.sqlite.*
+*.sqlite3
+*.sqlite3-*
+*.sqlite3.*
+
+# Private assessment content and local design and verification exports
+/packages/python-*.json
+/artifacts/
+/design/stitch/
+
+# logs
+*.log
+npm-debug.log*
+
+# third-party devkit clone
+.siwc-devkit/
+
+# misc
+.DS_Store
+Thumbs.db
